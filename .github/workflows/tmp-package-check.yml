@@ -1,0 +1,18 @@
+name: Temporary package check
+on:
+  push:
+    branches: [claude/vsce4-package-check]
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: npm
+      - run: node -v && npm ci && mkdir -p ./bin
+      - run: npm run vsce-package
+      - run: unzip -l bin/theme.vsix && npm audit
