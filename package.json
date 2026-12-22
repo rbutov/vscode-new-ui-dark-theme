@@ -52,7 +52,10 @@
     "url": "https://github.com/rbutov/vscode-new-ui-dark-theme.git"
   },
   "devDependencies": {
-    "@vscode/vsce": "^3.9.2",
+    "@vscode/vsce": "^4.1.1",
     "prettier": "^3.9.5"
+  },
+  "overrides": {
+    "minimatch": "^11.0.21"
   }
 }
